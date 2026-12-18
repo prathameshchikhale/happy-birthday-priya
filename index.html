@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Priya!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #e9ddff, #fff0f5, #dceeff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 25px 12px;
+    color: #51416c;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.9);
+    width: 100%;
+    max-width: 650px;
+    padding: 45px 25px;
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(100,70,150,0.15);
+    border: 1px solid white;
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 55px);
+    color: #8755c7;
+    margin: 20px 0 10px;
+}
+
+.subtitle {
+    color: #b06b9d;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.message {
+    margin: 25px 0;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.wishes {
+    background: #f5efff;
+    border-radius: 18px;
+    padding: 20px;
+    line-height: 2.2;
+    margin: 20px 0;
+    text-align: left;
+}
+
+button {
+    background: linear-gradient(90deg, #9c69d8, #d17eb2);
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff1f7;
+    border-radius: 18px;
+    line-height: 1.8;
+}
+
+footer {
+    margin-top: 30px;
+    color: #987eaa;
+    font-size: 13px;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    font-size: 35px;
+    animation: float 10s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday Priya!</h1>
+
+    <div class="subtitle">
+        Have an Amazing Day! 🎉
+    </div>
+
+    <p class="message">
+        Wishing you a wonderful birthday and a fantastic
+        year ahead filled with happiness, laughter and
+        unforgettable memories!
+    </p>
+
+    <div class="wishes">
+        🌸 Good health and happiness<br>
+        🚀 Success and growth in your career<br>
+        ✨ New opportunities and achievements<br>
+        🎈 Lots of fun, laughter and positivity
+    </div>
+
+    <button onclick="showSurprise()">
+        🎁 Click for a Birthday Surprise!
+    </button>
+
+    <div id="surprise">
+        <h2>🥳 A Special Birthday Wish!</h2>
+        <p>
+            May this new year of your life bring exciting
+            adventures, great achievements and countless
+            reasons to smile.
+        </p>
+        <h2>Have a Fantastic Year Ahead! 🎉</h2>
+    </div>
+
+    <footer>
+        A little birthday celebration made with best wishes!
+        <br>Happy Birthday, Priya! 🎈
+    </footer>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    launchBalloons();
+}
+
+function launchBalloons() {
+    const emojis = ["🎈", "🎉", "🎊", "✨", "🎂"];
+
+    for (let i = 0; i < 20; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDelay = Math.random() * 3 + "s";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 11000);
+    }
+}
+</script>
+
+</body>
+</html>
